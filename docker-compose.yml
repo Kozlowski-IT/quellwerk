@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    container_name: quellwerk-backend
+    restart: unless-stopped
+    volumes:
+      - quellwerk_data:/data
+    environment:
+      QUELLWERK_ANTHROPIC_KEY: ${QUELLWERK_ANTHROPIC_KEY:-}
+      QUELLWERK_DAILY_ANSWER_BUDGET: ${QUELLWERK_DAILY_ANSWER_BUDGET:-200}
+
+  frontend:
+    build: ./frontend
+    container_name: quellwerk-frontend
+    restart: unless-stopped
+    ports:
+      - '${QUELLWERK_BIND:-127.0.0.1:8812}:80'
+    depends_on:
+      - backend
+
+volumes:
+  quellwerk_data:

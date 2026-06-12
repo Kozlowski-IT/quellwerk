@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quellwerk · Semantische Dokumentensuche</title>
+  <meta name="description" content="Quellwerk: Frag deinen Dokumentenbestand in natürlicher Sprache und bekomme die relevanten Passagen mit Quellenangabe. Open Source, selbst gehostet, ohne Tracking." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="wordmark" href="/">Quell<span>werk</span></a>
+      <span class="badge-mono" aria-hidden="true">OHNE COOKIES · OHNE TRACKER</span>
+      <div class="switches">
+        <a class="ghost-link" href="https://github.com/Kozlowski-IT/quellwerk" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" type="button" aria-label="Farbschema wechseln" aria-pressed="false">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="hero">
+      <h1>Frag den Dokumentenbestand.</h1>
+      <p class="subline">Semantische Suche über fiktive Firmen-Dokumente, selbst gehostet, ohne Tracking. Eine Open-Source-Demo von <a href="https://kozlowski-it.de">Kozlowski IT</a>.</p>
+      <form id="search-form" role="search">
+        <div class="searchbox">
+          <span class="lupe" aria-hidden="true">⌕</span>
+          <input id="query" type="search" name="query" placeholder="Frage in natürlicher Sprache stellen …" autocomplete="off" minlength="2" maxlength="300" aria-label="Suchanfrage" />
+          <kbd aria-hidden="true">/</kbd>
+          <button type="submit" class="btn-search">Suchen</button>
+        </div>
+      </form>
+      <div class="chips" id="chips" aria-label="Beispiel-Fragen"></div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section id="results" class="results"></section>
+
+    <section id="bestand" class="bestand">
+      <h2>Im Bestand <span id="doc-count" class="mono-count"></span></h2>
+      <div id="doc-grid" class="doc-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Quellwerk ist Open Source (MIT)</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/Kozlowski-IT/quellwerk" target="_blank" rel="noopener">Quellcode</a>
+      <a href="https://kozlowski-it.de">kozlowski-it.de</a>
+    </div>
+  </footer>
+</body>
+</html>
